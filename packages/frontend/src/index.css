@@ -84,6 +84,8 @@ svg text { font-family: Fredoka, 'Trebuchet MS', sans-serif; font-weight: 600; }
 
 .veil { animation: arrive 0.8s; }
 .reach { transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
+.wedge { transition: opacity 0.35s; }
+.wedge.dim { opacity: 0.38; }
 .lit { opacity: 0; animation: lit 0.62s ease-out 3; }
 
 @keyframes lit { from { opacity: 0.8; } }

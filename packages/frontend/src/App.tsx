@@ -83,7 +83,7 @@ const App = () => {
             <Deck game={game} />
           </>
         )}
-        <ThemePicker current={theme} onPick={(t) => setThemeId(t.id)} />
+        <ThemePicker current={theme} onPick={(t) => { setThemeId(t.id); game.rest(); }} />
         {tricks && <TrickCard log={game.log} looks={Math.round(widthOf(outer) / lyingWidths(outer)[storyWedge])} real={widthOf(outer) / outer[storyWedge].width} />}
       </Behind>
       {game.story && <Behind off={!!game.drop}><Story theme={theme} show={game.story} bet={game.bet} practice={game.practice} dial={dial} soundOn={soundOn} onPress={game.press} onSkip={game.skipStory} onSound={toggleSound} /></Behind>}

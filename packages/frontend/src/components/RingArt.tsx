@@ -61,7 +61,7 @@ export const RingArt = memo(({ slices, inner, outer, line, lit = null, text = 46
         const long = s.along ? Math.min(text, across * 0.9, (depth * 0.86) / spread(s.along)) : 0;
         const hasBoth = s.label && s.art;
         return (
-          <g key={i} opacity={lit === null || lit === i ? 1 : 0.38}>
+          <g key={i} className={lit === null || lit === i ? 'wedge' : 'wedge dim'}>
             <path d={wedgePath(start, end, inner, outer)} fill={s.fill} stroke={line} strokeWidth="3" />
             <path d={wedgePath(start, end, inner, inner + depth * 0.13)} fill="#000" opacity="0.13" />
             <g transform={`rotate(${middle})`} fill={s.ink}>

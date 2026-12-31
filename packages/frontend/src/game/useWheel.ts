@@ -310,6 +310,13 @@ export function useWheel(wheel: RefObject<WheelHandle>, drop: RefObject<DropHand
     ...next, [stake]: Object.fromEntries(Object.entries(next[stake]).map(([tier, amount]) => [tier, Math.max(amount, now[tier as keyof Pots])])) as Pots,
   });
 
+  // After a while the winning wedge stops standing out, and the whole wheel is bright again
+  useEffect(() => {
+    if (spinning || !lit) return;
+    const timer = setTimeout(() => setLit(null), 3600);
+    return () => clearTimeout(timer);
+  }, [spinning, lit]);
+
   const broke = !!player && !spinning && player.balance < Math.min(...GAME.bets);
   const tooDear = !!player && !spinning && player.balance < bet;
   const stuck = broke ? 'You are out of money' : 'That bet is more than you have';
@@ -319,6 +326,8 @@ export function useWheel(wheel: RefObject<WheelHandle>, drop: RefObject<DropHand
     status: tooDear && !won ? stuck : status, ring, lit, practice, drop: dropShow, story, burst, log,
     pots: player?.jackpots[bet] ?? seedPots(GAME, bet),
     offline: status === OFFLINE,
+    /** Lets go of the winning wedge at once, for a change of scene. */
+    rest: () => { if (!busy.current) setLit(null); },
     setBet: (next: number) => { if (!busy.current) { setBet(next); setLit(null); setWon(0); setStatus(READY); } },
     /** The big button: spins, or hurries what is going on. */
     spin: (speed?: number) => (busy.current ? (press.current ?? wake.current)?.() : void play(speed)),
