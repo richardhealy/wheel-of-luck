@@ -1,11 +1,20 @@
 {
   "name": "wheel-of-luck",
   "version": "1.0.0",
-  "description": "Wheel of Luck game with React frontend and Fastify backend",
+  "private": true,
+  "description": "A prize wheel with bonus games, jackpots and stories, and a template for making your own",
   "scripts": {
-    "dev": "pnpm -r run dev"
+    "dev": "pnpm --filter engine run build && pnpm -r --parallel run dev",
+    "build": "pnpm -r run build",
+    "start": "pnpm --filter backend start",
+    "test": "pnpm -r run test",
+    "simulate": "pnpm --filter engine run simulate"
   },
-  "keywords": ["react", "fastify", "wheel of luck"],
+  "keywords": [
+    "react",
+    "fastify",
+    "wheel of luck"
+  ],
   "author": "Richard Fernandez",
   "license": "MIT"
 }

@@ -1,21 +1,29 @@
 {
   "name": "frontend",
-  "version": "1.0.0",
   "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "demo": "vite --mode demo",
+    "build": "tsc && vite build",
+    "build:demo": "tsc && vite build --mode demo",
+    "preview": "vite preview"
+  },
   "dependencies": {
+    "@fontsource/berkshire-swash": "^5.0.0",
+    "@fontsource/fredoka": "^5.0.0",
+    "@fontsource/righteous": "^5.0.0",
+    "@fontsource/shrikhand": "^5.0.0",
+    "engine": "workspace:*",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "axios": "^1.3.4"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
+    "@vitejs/plugin-react": "^3.1.0",
     "typescript": "^4.9.5",
-    "vite": "^4.2.0",
-    "@vitejs/plugin-react": "^3.1.0"
-  },
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build"
+    "vite": "^4.2.0"
   }
 }
